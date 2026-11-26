@@ -24,22 +24,6 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.iothub_dps_certificates : (
-        length(v.name) > 0
-      )
-    ])
-    error_message = "[from validate.IoTHubDpsCertificateName: invalid when value == \"\"]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.iothub_dps_certificates : (
-        length(v.name) <= 64
-      )
-    ])
-    error_message = "[from validate.IoTHubDpsCertificateName: invalid when len(value) > 64]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.iothub_dps_certificates : (
         length(v.resource_group_name) <= 90
       )
     ])
